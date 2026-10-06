@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
+from odoo.fields import Domain
 
 
 class ProductTemplate(models.Model):
@@ -13,7 +14,7 @@ class ProductTemplate(models.Model):
         compute="_compute_refurbish_product",
         inverse="_inverse_refurbish_product",
         search="_search_refurbish_product",
-        domain=[("type", "=", "consu"), ("is_storable", "=", True)],
+        domain=[("is_storable", "=", True)],
     )
 
     property_stock_refurbish = fields.Many2one(
@@ -26,23 +27,23 @@ class ProductTemplate(models.Model):
         "place.",
     )
 
-    @api.depends("product_variant_ids", "product_variant_ids.refurbish_product_id")
+    @api.depends("product_variant_ids.refurbish_product_id")
     def _compute_refurbish_product(self):
-        unique_variants = self.filtered(
-            lambda template: len(template.product_variant_ids) == 1
-        )
-        for template in unique_variants:
-            template.refurbish_product_id = (
-                template.product_variant_ids.refurbish_product_id
-            )
+        self._compute_template_field_from_variant_field("refurbish_product_id")
 
     def _inverse_refurbish_product(self):
-        for rec in self:
-            if len(rec.product_variant_ids) == 1:
-                rec.product_variant_ids.refurbish_product_id = rec.refurbish_product_id
+        self._set_product_variant_field("refurbish_product_id")
 
     def _search_refurbish_product(self, operator, value):
-        products = self.env["product.product"].search(
-            [("refurbish_product_id", operator, value)], limit=None
+        return Domain(
+            [
+                (
+                    "product_variant_ids",
+                    "any",
+                    [("refurbish_product_id", operator, value)],
+                )
+            ]
         )
-        return [("id", "in", products.mapped("product_tmpl_id").ids)]
+
+    def _get_related_fields_variant_template(self):
+        return super()._get_related_fields_variant_template() + ["refurbish_product_id"]
