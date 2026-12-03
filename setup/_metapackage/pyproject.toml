@@ -1,9 +1,10 @@
 [project]
 name = "odoo-addons-oca-repair"
-version = "19.0.20261014.0"
+version = "19.0.20261203.0"
 dependencies = [
     "odoo-addon-base_repair_config==19.0.*",
     "odoo-addon-repair_quotation_manual_sync==19.0.*",
+    "odoo-addon-repair_reason==19.0.*",
     "odoo-addon-repair_security==19.0.*",
     "odoo-addon-repair_service==19.0.*",
     "odoo-addon-repair_stock_move_menu==19.0.*",
