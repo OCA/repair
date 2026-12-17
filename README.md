@@ -26,6 +26,7 @@ addon | version | maintainers | summary
 [repair_reason](repair_reason/) | 19.0.1.0.0 |  | Repair Reason
 [repair_security](repair_security/) | 19.0.1.0.0 |  | Create security groups for Repair
 [repair_service](repair_service/) | 19.0.1.0.0 |  | Adds services to repair orders, so that they can be added as sale order lines.
+[repair_stock](repair_stock/) | 19.0.1.0.0 |  | Repair Stock
 [repair_stock_move_menu](repair_stock_move_menu/) | 19.0.1.0.0 |  | Adds a menu to obtain a list with repair moves
 
 [//]: # (end addons)
